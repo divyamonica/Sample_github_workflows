@@ -1,0 +1,25 @@
+name: " MultiEventpipeline/Workflow "
+
+on: 
+    push:
+        branches:
+            - master
+            - test
+
+    pull_request:
+        branches:
+            - master 
+            - test
+
+jobs:
+    on-push:
+        runs-on: ubuntu-latest
+        steps:
+            - name: "Running on master/test branch push"
+              run: echo "Running on master/test branch push"
+    
+    on-pull-request:
+        runs-on: ubuntu-latest
+        steps:
+            - name: "Running pull request"
+              run: echo "Running pull request"
